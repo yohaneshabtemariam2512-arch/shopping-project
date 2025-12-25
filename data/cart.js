@@ -50,12 +50,16 @@ export function addedToCartMessage(productId) {
 }
 
 export function removeFromCart(productId) {
-  const newCart = [];
+  const newCart = []; // Create an empty shopping bag
+
+  // Look at each item in the current cart
   cart.forEach((cartItem) => {
+    // If this item is NOT the one we want to remove
     if (cartItem.productId !== productId) {
-      newCart.push(cartItem);
+      newCart.push(cartItem); // Put it in the new bag
     }
+    // If it IS the one to remove, we skip it (don't put in new bag)
   });
 
-  cart = newCart;
+  cart = newCart; // Replace old cart with new cart
 }
