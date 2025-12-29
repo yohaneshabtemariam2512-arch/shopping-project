@@ -12,6 +12,7 @@ import {
   deliveryOptions,
   getDeliveryOption,
 } from "../../data/deliveryOptions.js";
+import { renderPaymentSummary } from "./paymentSummary.js";
 
 export function renderOrderSummary() {
   let cartSummaryHTML = "";
@@ -58,7 +59,7 @@ export function renderOrderSummary() {
         <input class="quantity-input js-quantity-input-${
           matchingProduct.id
         }" /> 
-        <span class="save-quantity-link link-primary js-quantity-link" 
+        <span class="save-quantity-link link-primary js-save-quantity-link" 
           data-product-id="${matchingProduct.id}">
            Save
         </span>
@@ -144,6 +145,7 @@ export function renderOrderSummary() {
 
       updateCartItems();
       renderOrderSummary();
+      renderPaymentSummary();
     });
   });
 
@@ -167,7 +169,7 @@ export function renderOrderSummary() {
     });
   });
 
-  document.querySelectorAll(".js-quantity-link").forEach((link) => {
+  document.querySelectorAll(".js-save-quantity-link").forEach((link) => {
     link.addEventListener("click", () => {
       const productId = link.dataset.productId;
       const container = document.querySelector(
@@ -215,6 +217,7 @@ export function renderOrderSummary() {
       }
 
       updateCartItems();
+      renderPaymentSummary();
     });
   });
 
@@ -225,9 +228,10 @@ export function renderOrderSummary() {
       const { productId, deliveryOptionId } = element.dataset;
       updateDeliveryOption(productId, deliveryOptionId);
       renderOrderSummary();
+      renderPaymentSummary();
     });
   });
 }
 
-/* finally we use the updated model to regenerate all the html or view or the page renderOrderSummary();
+/* finally we use the updated model to regenerate all the html or view or the page renderOrderSummary() and paymentsummary.js;
  */
