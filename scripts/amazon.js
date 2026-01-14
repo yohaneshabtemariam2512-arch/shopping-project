@@ -30,7 +30,7 @@ products.forEach((product) => {
     <div class="product-price">$${formatCurrency(product.priceCents)}</div>
 
     <div class="product-quantity-container">
-      <select class="js-quantity-selector-${product.id}">
+      <select class="js-quantity-selector-${product.id} js-test-container"  >
         <option selected value="1">1</option>
         <option value="2">2</option>
         <option value="3">3</option>
@@ -41,6 +41,8 @@ products.forEach((product) => {
         <option value="8">8</option>
         <option value="9">9</option>
         <option value="10">10</option>
+        <option value="11">11</option>
+        <option value="12">12</option>
       </select>
     </div>
 
