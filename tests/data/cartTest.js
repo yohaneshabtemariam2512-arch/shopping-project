@@ -7,11 +7,9 @@ describe("test suite: add to cart", () => {
     // Spy on localStorage
     spyOn(localStorage, "setItem");
 
-    // Create a REAL DOM element for testing
-    // Don't modify production HTML - create test container
-    const testContainer = document.createElement("div");
-    testContainer.id = "test-container";
-    document.body.appendChild(testContainer);
+    // USE THE EXISTING CONTAINER FROM YOUR HTML
+    // Your HTML already has: <div class="js-test-container"></div>
+    const testContainer = document.querySelector(".js-test-container");
 
     // Create the select element with the EXACT class that addToCart looks for
     testContainer.innerHTML = `
@@ -71,10 +69,10 @@ describe("test suite: add to cart", () => {
   });
 
   afterEach(() => {
-    // Clean up DOM
-    const testContainer = document.getElementById("test-container");
+    // Clean up - JUST CLEAR THE CONTAINER, DON'T REMOVE IT
+    const testContainer = document.querySelector(".js-test-container");
     if (testContainer) {
-      testContainer.remove();
+      testContainer.innerHTML = ""; // Just empty it, don't remove
     }
 
     // Clear cart array
